@@ -1,0 +1,356 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+ * LIGHT MODE PALETTES (Authentic 90s Handheld DMG / Pocket / GBC)
+ * ============================================================================ */
+:root,
+[data-palette="dmg"] {
+  --gb-shell-bg: #d4d1c7;
+  --gb-shell-border: #8d8a7e;
+  --gb-shell-dark: #4f525c;
+  --gb-bezel-text: #d6d9e0;
+  --gb-led: #d92626;
+
+  --lcd-0: #cadc9f; /* Lightest LCD surface */
+  --lcd-1: #9bbc0f; /* Structural panel / Light square */
+  --lcd-2: #628430; /* Dark square / mid-tone */
+  --lcd-3: #0f380f; /* Deepest pixel ink */
+  --lcd-hi: #e4f4b8; /* Highlight / active square */
+
+  /* Dedicated board & sprite contrast tokens */
+  --board-sq-light: #b6d36a;
+  --board-sq-dark: #5c7f2e;
+  --board-sq-last-light: #dcefa0;
+  --board-sq-last-dark: #7da142;
+  --board-coord-on-light: #0f380f;
+  --board-coord-on-dark: #eef8cc;
+
+  --piece-w-fill: #eef8cc;
+  --piece-w-stroke: #0f380f;
+  --piece-w-detail: #0f380f;
+  --piece-w-accent: #628430;
+
+  --piece-b-fill: #0f380f;
+  --piece-b-stroke: #0f380f;
+  --piece-b-detail: #cadc9f;
+  --piece-b-accent: #9bbc0f;
+}
+
+[data-palette="pocket"] {
+  --gb-shell-bg: #c8ccd0;
+  --gb-shell-border: #7a8088;
+  --gb-shell-dark: #3e434a;
+  --gb-bezel-text: #d8dce2;
+  --gb-led: #d92626;
+
+  --lcd-0: #e3e8df;
+  --lcd-1: #bfc7ba;
+  --lcd-2: #6d7669;
+  --lcd-3: #141a14;
+  --lcd-hi: #f4f8f0;
+
+  --board-sq-light: #d5dcd0;
+  --board-sq-dark: #707a6c;
+  --board-sq-last-light: #edf3e8;
+  --board-sq-last-dark: #939e8e;
+  --board-coord-on-light: #141a14;
+  --board-coord-on-dark: #f6faf3;
+
+  --piece-w-fill: #f6faf3;
+  --piece-w-stroke: #141a14;
+  --piece-w-detail: #141a14;
+  --piece-w-accent: #6d7669;
+
+  --piece-b-fill: #141a14;
+  --piece-b-stroke: #141a14;
+  --piece-b-detail: #e3e8df;
+  --piece-b-accent: #bfc7ba;
+}
+
+[data-palette="gbc"] {
+  --gb-shell-bg: #2f435a;
+  --gb-shell-border: #1d2a3a;
+  --gb-shell-dark: #18202a;
+  --gb-bezel-text: #d0dae6;
+  --gb-led: #ef4444;
+
+  --lcd-0: #eef2d8;
+  --lcd-1: #b9d4a2;
+  --lcd-2: #3b7a68;
+  --lcd-3: #10262a;
+  --lcd-hi: #fff8cc;
+
+  --board-sq-light: #d4e4b8;
+  --board-sq-dark: #3d7d6a;
+  --board-sq-last-light: #f5f2b8;
+  --board-sq-last-dark: #5fa08c;
+  --board-coord-on-light: #10262a;
+  --board-coord-on-dark: #fffbe0;
+
+  --piece-w-fill: #fffbe0;
+  --piece-w-stroke: #10262a;
+  --piece-w-detail: #10262a;
+  --piece-w-accent: #3b7a68;
+
+  --piece-b-fill: #10262a;
+  --piece-b-stroke: #10262a;
+  --piece-b-detail: #eef2d8;
+  --piece-b-accent: #b9d4a2;
+}
+
+/* ============================================================================
+ * OPTIONAL DARK MODE PALETTES (Backlit 90s Nocturnal Game Boy LCD)
+ * ============================================================================ */
+.dark,
+.dark[data-palette="dmg"] {
+  --gb-shell-bg: #111512;
+  --gb-shell-border: #263128;
+  --gb-shell-dark: #18211a;
+  --gb-bezel-text: #b7cc9c;
+  --gb-led: #ef4444;
+
+  --lcd-0: #142115; /* Deep backlit olive-slate surface */
+  --lcd-1: #1e3320; /* Structural dark panel */
+  --lcd-2: #4a7230; /* Mid phosphor accent */
+  --lcd-3: #cce68c; /* Crisp high-contrast bright pixel ink */
+  --lcd-hi: #3a6032; /* Highlight surface */
+
+  /* High-visibility backlit chessboard */
+  --board-sq-light: #648d46;
+  --board-sq-dark: #2c4729;
+  --board-sq-last-light: #7da855;
+  --board-sq-last-dark: #3d6336;
+  --board-coord-on-light: #0b160c;
+  --board-coord-on-dark: #e6f6bd;
+
+  /* Unmistakably bright White vs solid dark Black with subtle rim */
+  --piece-w-fill: #f0fad2;
+  --piece-w-stroke: #0b150c;
+  --piece-w-detail: #0b150c;
+  --piece-w-accent: #7ea84c;
+
+  --piece-b-fill: #09120a;
+  --piece-b-stroke: #4e733b;
+  --piece-b-detail: #9ec46e;
+  --piece-b-accent: #5d8744;
+}
+
+.dark[data-palette="pocket"] {
+  --gb-shell-bg: #101215;
+  --gb-shell-border: #262b32;
+  --gb-shell-dark: #191d22;
+  --gb-bezel-text: #c6ced8;
+  --gb-led: #ef4444;
+
+  --lcd-0: #15191e;
+  --lcd-1: #21272f;
+  --lcd-2: #525d6b;
+  --lcd-3: #e1e8f0;
+  --lcd-hi: #394452;
+
+  --board-sq-light: #6c7988;
+  --board-sq-dark: #2d3640;
+  --board-sq-last-light: #8391a3;
+  --board-sq-last-dark: #43505e;
+  --board-coord-on-light: #0d1014;
+  --board-coord-on-dark: #f0f5fa;
+
+  --piece-w-fill: #f4f8fc;
+  --piece-w-stroke: #0d1014;
+  --piece-w-detail: #0d1014;
+  --piece-w-accent: #7c8999;
+
+  --piece-b-fill: #0b0e12;
+  --piece-b-stroke: #667485;
+  --piece-b-detail: #b8c4d2;
+  --piece-b-accent: #6c7a8a;
+}
+
+.dark[data-palette="gbc"] {
+  --gb-shell-bg: #0c121b;
+  --gb-shell-border: #1e2d40;
+  --gb-shell-dark: #131d2b;
+  --gb-bezel-text: #a9d6cc;
+  --gb-led: #f43f5e;
+
+  --lcd-0: #0f1b24;
+  --lcd-1: #182b38;
+  --lcd-2: #2d6a62;
+  --lcd-3: #d8f2c8;
+  --lcd-hi: #2b5463;
+
+  --board-sq-light: #4d8f84;
+  --board-sq-dark: #203f4d;
+  --board-sq-last-light: #64ab9f;
+  --board-sq-last-dark: #305c6e;
+  --board-coord-on-light: #09131a;
+  --board-coord-on-dark: #f6f9d4;
+
+  --piece-w-fill: #f8fbd9;
+  --piece-w-stroke: #0a141c;
+  --piece-w-detail: #0a141c;
+  --piece-w-accent: #4c9a88;
+
+  --piece-b-fill: #081118;
+  --piece-b-stroke: #4c857d;
+  --piece-b-detail: #a6ded0;
+  --piece-b-accent: #4c9a88;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--gb-shell-bg);
+  color: var(--lcd-3);
+  font-family: 'Silkscreen', monospace;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: none;
+}
+
+.font-pixel-display {
+  font-family: 'Press Start 2P', monospace;
+}
+
+.font-pixel-body {
+  font-family: 'Silkscreen', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp 8-bit dot-matrix LCD subtle grid */
+.gb-lcd-surface {
+  background-color: var(--lcd-0);
+  color: var(--lcd-3);
+  background-image:
+    linear-gradient(to right, rgba(15, 56, 15, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 56, 15, 0.04) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+.dark .gb-lcd-surface {
+  background-image:
+    linear-gradient(to right, rgba(204, 230, 140, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(204, 230, 140, 0.03) 1px, transparent 1px);
+}
+
+/* Hard 8-bit stepped border without blurry shadows */
+.pixel-frame {
+  border: 3px solid var(--lcd-3);
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.14),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.18),
+    4px 4px 0 rgba(0, 0, 0, 0.28);
+}
+
+.pixel-panel {
+  border: 3px solid var(--lcd-3);
+  background-color: var(--lcd-0);
+  box-shadow: 3px 3px 0 var(--lcd-3);
+}
+
+.pixel-btn {
+  border: 2px solid var(--lcd-3);
+  background-color: var(--lcd-1);
+  color: var(--lcd-3);
+  box-shadow: 2px 2px 0 var(--lcd-3);
+  transition: transform 90ms ease, background-color 90ms ease;
+  cursor: pointer;
+}
+
+.pixel-btn:hover:not(:disabled) {
+  background-color: var(--lcd-hi);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--lcd-3);
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--lcd-3);
+}
+
+.pixel-btn:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--lcd-3);
+  outline-offset: 2px;
+}
+
+.pixel-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.pixel-btn-dark {
+  border: 2px solid var(--lcd-3);
+  background-color: var(--lcd-3);
+  color: var(--lcd-0);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4);
+  transition: transform 90ms ease, background-color 90ms ease;
+  cursor: pointer;
+}
+
+.pixel-btn-dark:hover:not(:disabled) {
+  background-color: var(--lcd-2);
+  color: var(--piece-w-fill);
+  transform: translate(-1px, -1px);
+}
+
+.pixel-btn-dark:active:not(:disabled) {
+  transform: translate(1px, 1px);
+}
+
+.pixel-btn-dark:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.gb-hardware-bezel {
+  background-color: var(--gb-shell-dark);
+  border: 3px solid var(--gb-shell-border);
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.1),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.35),
+    0 6px 0 rgba(0, 0, 0, 0.22);
+}
+
+@keyframes pixelPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.animate-pixel-blink {
+  animation: pixelPulse 1.1s steps(2, end) infinite;
+}
+
+@keyframes shieldShimmer {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+.animate-shield-pixel {
+  animation: shieldShimmer 0.9s steps(2, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pixel-blink,
+  .animate-shield-pixel {
+    animation: none;
+  }
+}

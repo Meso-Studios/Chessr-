@@ -1,0 +1,327 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Public competitive Chessr player profile and ELO statistics (strictly non-PII).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "callsign": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 20,
+          "pattern": "^[a-zA-Z0-9_\\- ]+$"
+        },
+        "avatarId": {
+          "type": "string",
+          "enum": ["king", "shogun", "queen", "rook", "bishop", "knight", "pawn"]
+        },
+        "elo": {
+          "type": "integer",
+          "description": "Player ELO rating between 100 and 4000"
+        },
+        "wins": {
+          "type": "integer"
+        },
+        "losses": {
+          "type": "integer"
+        },
+        "draws": {
+          "type": "integer"
+        },
+        "streak": {
+          "type": "integer"
+        },
+        "gamesPlayed": {
+          "type": "integer"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "callsign",
+        "avatarId",
+        "elo",
+        "wins",
+        "losses",
+        "draws",
+        "streak",
+        "gamesPlayed",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private user account metadata and handheld preferences isolated from public reads.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 254
+        },
+        "palette": {
+          "type": "string",
+          "enum": ["dmg", "pocket", "gbc"]
+        },
+        "soundEnabled": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "palette", "soundEnabled", "createdAt", "updatedAt"]
+    },
+    "OnlineMatch": {
+      "title": "OnlineMatch",
+      "description": "Real-time multiplayer Chessr match document synced between White and Black players.",
+      "type": "object",
+      "properties": {
+        "matchId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "roomCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 12,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["waiting", "active", "finished", "abandoned"]
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "whiteUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "whiteName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "whiteElo": {
+          "type": "integer"
+        },
+        "blackUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "blackName": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "blackElo": {
+          "type": "integer"
+        },
+        "turn": {
+          "type": "string",
+          "enum": ["w", "b"]
+        },
+        "ply": {
+          "type": "integer"
+        },
+        "winner": {
+          "type": "string",
+          "enum": ["", "w", "b", "draw"]
+        },
+        "winReason": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "eloSettled": {
+          "type": "boolean"
+        },
+        "statePayload": {
+          "type": "object",
+          "description": "Native structured Chessr board state (pieces array <= 32, lifelines, trade/promotion state, history snapshot)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "matchId",
+        "roomCode",
+        "status",
+        "isPublic",
+        "whiteUid",
+        "whiteName",
+        "whiteElo",
+        "blackUid",
+        "blackName",
+        "blackElo",
+        "turn",
+        "ply",
+        "winner",
+        "winReason",
+        "eloSettled",
+        "statePayload",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MatchMove": {
+      "title": "MatchMove",
+      "description": "Append-only move log entry inside an online Chessr match.",
+      "type": "object",
+      "properties": {
+        "matchId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ply": {
+          "type": "integer"
+        },
+        "actorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "color": {
+          "type": "string",
+          "enum": ["w", "b"]
+        },
+        "notation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["matchId", "ply", "actorUid", "color", "notation", "createdAt"]
+    },
+    "MatchRecord": {
+      "title": "MatchRecord",
+      "description": "Personal completed match history item with ELO delta.",
+      "type": "object",
+      "properties": {
+        "recordId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "opponentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "opponentElo": {
+          "type": "integer"
+        },
+        "result": {
+          "type": "string",
+          "enum": ["win", "loss", "draw"]
+        },
+        "eloBefore": {
+          "type": "integer"
+        },
+        "eloAfter": {
+          "type": "integer"
+        },
+        "eloDelta": {
+          "type": "integer"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["online", "cpu"]
+        },
+        "movesCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "recordId",
+        "ownerUid",
+        "opponentName",
+        "opponentElo",
+        "result",
+        "eloBefore",
+        "eloAfter",
+        "eloDelta",
+        "mode",
+        "movesCount",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Public leaderboard & player profile records (non-PII)."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private user account data and settings (owner-only)."
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/OnlineMatch" },
+      "description": "Live multiplayer Chessr matches."
+    },
+    "/matches/{matchId}/history/{moveId}": {
+      "schema": { "$ref": "#/entities/MatchMove" },
+      "description": "Move log entries bound to a parent match."
+    },
+    "/matchRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/MatchRecord" },
+      "description": "Personal completed match records with ELO history."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Chessr",
+  "description": "An 8-bit Game Boy tactical chess variant featuring the Shogun, Knight-leaping Kings, backward-capturing and double-advancing Pawns, lifelines, piece trade requests, behavior promotions, ELO rankings, profiles, and online multiplayer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
