@@ -597,9 +597,15 @@ export default function App() {
       setProfile(loaded);
       gbAudio.playLifeline();
     } catch (err) {
-      setLobbyError(
-        err instanceof Error ? err.message : 'GOOGLE SIGN-IN CANCELLED'
-      );
+      const rawMsg = err instanceof Error ? err.message : '';
+      if (rawMsg.includes('auth/unauthorized-domain')) {
+        setLobbyError(
+          `DOMAIN "${window.location.hostname}" IS NOT AUTHORIZED FOR GOOGLE LOGIN YET. ADD IT IN FIREBASE CONSOLE -> AUTHENTICATION -> SETTINGS -> AUTHORIZED DOMAINS. CPU & PASS-AND-PLAY WORK OFFLINE!`
+        );
+      } else {
+        setLobbyError(rawMsg || 'GOOGLE SIGN-IN CANCELLED');
+      }
+      setShowOnlineLobby(true);
     } finally {
       setAuthLoading(false);
     }
